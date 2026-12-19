@@ -18,7 +18,7 @@ students / staff / apps ──►  campus-llm-gateway  ──►  vLLM (GPU A) �
 - **GDPR by default**: the audit log stores user, model, backend, token counts and latency, never prompts or answers (`log_prompts: false`).
 - **Deployment**: Dockerfile, a docker-compose with two vLLM servers, Ollama and Prometheus, and Kubernetes manifests (API keys in a Secret, readiness probe, resource limits).
 
-## Benchmark (`python bench/run_bench.py`, in-process, with simulated GPU servers whose latency grows with load)
+## Benchmark (in-process, with simulated GPU servers whose latency grows with load)
 
 | scenario | setting | result |
 |---|---|---|
@@ -33,16 +33,18 @@ students / staff / apps ──►  campus-llm-gateway  ──►  vLLM (GPU A) �
 
 ![benchmark](results/bench.png)
 
-## Run
+## Usage
+
 ```bash
-pip install -e ".[bench]"
-pytest -q                                  # 7 tests
-python bench/run_bench.py                  # writes results/
-GATEWAY_CONFIG=config.example.yaml python -m gateway   # serves on :8080
+pip install -e ".[bench]" pytest
+pytest -q
+python bench/run_bench.py
+GATEWAY_CONFIG=config.example.yaml python -m gateway
 curl localhost:8080/v1/chat/completions -H "Authorization: Bearer sk-student-demo" \
      -d '{"model":"qwen2.5-0.5b-instruct","messages":[{"role":"user","content":"Bonjour"}]}'
 ```
-With real servers: `docker compose -f deploy/docker-compose.yml up` (needs two NVIDIA GPUs for the vLLM services).
+
+The gateway serves on port 8080. `bench/run_bench.py` writes the benchmark figure to `results/`; the full stack with two vLLM servers is defined in `deploy/docker-compose.yml`.
 
 ## Limitations / next steps
 - No streaming (SSE) yet. Next: streaming, token-accurate quotas from the tokenizer, SSO (Shibboleth/eduGAIN) instead of static keys, and a comparison with LiteLLM / Bifrost on the same benchmark.
