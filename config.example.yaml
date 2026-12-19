@@ -1,0 +1,11 @@
+policy: least_loaded
+log_prompts: false          # GDPR: store counts, never conversations
+fair_share: true
+max_inflight_per_user: 2
+backends:
+  - {name: gpu-a, url: "http://vllm-a:8000", models: ["qwen2.5-7b-instruct"], weight: 1.0}
+  - {name: gpu-b, url: "http://vllm-b:8000", models: ["qwen2.5-7b-instruct", "llama-3.1-8b-instruct"], weight: 1.0}
+  - {name: cpu-small, url: "http://ollama:11434", models: ["qwen2.5-0.5b-instruct"], weight: 0.3}
+users:
+  - {key: "sk-student-demo", name: "student-demo", role: student, rpm: 20, daily_tokens: 50000}
+  - {key: "sk-staff-demo", name: "staff-demo", role: staff, rpm: 60, daily_tokens: 500000}

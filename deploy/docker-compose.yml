@@ -1,0 +1,21 @@
+# Two GPU vLLM servers + one CPU Ollama behind the gateway, with Prometheus scraping /metrics.
+services:
+  vllm-a:
+    image: vllm/vllm-openai:latest
+    command: ["--model", "Qwen/Qwen2.5-7B-Instruct", "--served-model-name", "qwen2.5-7b-instruct", "--max-model-len", "8192"]
+    deploy: {resources: {reservations: {devices: [{capabilities: [gpu], device_ids: ["0"]}]}}}
+  vllm-b:
+    image: vllm/vllm-openai:latest
+    command: ["--model", "Qwen/Qwen2.5-7B-Instruct", "--served-model-name", "qwen2.5-7b-instruct", "--max-model-len", "8192"]
+    deploy: {resources: {reservations: {devices: [{capabilities: [gpu], device_ids: ["1"]}]}}}
+  ollama:
+    image: ollama/ollama:latest
+  gateway:
+    build: ..
+    ports: ["8080:8080"]
+    volumes: ["../config.example.yaml:/config/config.yaml:ro"]
+    depends_on: [vllm-a, vllm-b, ollama]
+  prometheus:
+    image: prom/prometheus:latest
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["9090:9090"]

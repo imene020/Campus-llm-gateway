@@ -1,0 +1,16 @@
+[project]
+name = "campus-llm-gateway"
+version = "0.1.0"
+description = "OpenAI-compatible gateway for self-hosted LLMs (vLLM/Ollama): quotas, fair sharing, failover, metrics, GDPR-friendly logging"
+requires-python = ">=3.10"
+dependencies = ["fastapi", "uvicorn", "httpx", "pyyaml"]
+
+[project.optional-dependencies]
+bench = ["matplotlib"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["gateway"]

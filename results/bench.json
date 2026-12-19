@@ -1,0 +1,57 @@
+{
+  "routing": {
+    "round_robin": {
+      "p50_ms": 877,
+      "p95_ms": 8174,
+      "ok": 300,
+      "served": {
+        "gpu-a": 100,
+        "gpu-b": 100,
+        "old-gpu": 100
+      }
+    },
+    "least_loaded": {
+      "p50_ms": 1172,
+      "p95_ms": 4016,
+      "ok": 300,
+      "served": {
+        "gpu-a": 118,
+        "gpu-b": 119,
+        "old-gpu": 63
+      }
+    }
+  },
+  "failover": {
+    "no retry, no health check": {
+      "success_rate": 0.665,
+      "errors_on_bad_backend": 67
+    },
+    "health check only": {
+      "success_rate": 0.98,
+      "errors_on_bad_backend": 4
+    },
+    "health check + retry": {
+      "success_rate": 1.0,
+      "errors_on_bad_backend": 4
+    }
+  },
+  "fairness": {
+    "no per-user cap": {
+      "students_p50_ms": 2358,
+      "students_p95_ms": 2934,
+      "students_rejected": 0,
+      "script_served": 120,
+      "script_told_to_slow_down_429": 0
+    },
+    "per-user cap (2 in flight)": {
+      "students_p50_ms": 206,
+      "students_p95_ms": 362,
+      "students_rejected": 1,
+      "script_served": 10,
+      "script_told_to_slow_down_429": 110
+    }
+  },
+  "overhead": {
+    "gateway_overhead_p50_ms": 0.63
+  }
+}
